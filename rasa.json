@@ -1,9 +1,10 @@
 {
   "$schema": "https://rasa-os.github.io/schema/rasa.schema.v1.json",
-  "contract_version": "1.3.0",
+  "contract_version": "1.4.0",
   "name": "rasa.domain.core",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "kind": "domain",
+  "nature": "brain",
   "aliases": [
     "domain-core",
     "rasa-domain-template",
@@ -30,7 +31,8 @@
       "subject": "the domain template",
       "goal": "provide the shape + subject-neutral starter layer (skills, rules, /sync, /promote, /whoami) that every domain Element forks from"
     },
-    "note": "Canonical domain template per canon ELEMENT_CONTRACT.md v1.3+ §4 (required files) + §7 (install policies). v1.0.0 is the locked-down shape: forks may pin to this version and absorb later minor bumps as additive. shape_pattern='agnostic' here flags that this template does not commit to toolkit/structural/hybrid; forks set their own. See content/SHAPE.md for the choice. rasa.identity is the element-identity layer (canon SA-025): bin/init renders it into .claude/rasa-identity.md at install; forks REPLACE it with their own subject (e.g. rasa.domain.code → one_liner 'the RasaOS domain for software engineering')."
+    "note": "Canonical domain template per canon ELEMENT_CONTRACT.md v1.3+ §4 (required files) + §7 (install policies). v1.0.0 is the locked-down shape: forks may pin to this version and absorb later minor bumps as additive. shape_pattern='agnostic' here flags that this template does not commit to toolkit/structural/hybrid; forks set their own. See content/SHAPE.md for the choice. rasa.identity is the element-identity layer (canon SA-025): bin/init renders it into .claude/rasa-identity.md at install; forks REPLACE it with their own subject (e.g. rasa.domain.code → one_liner 'the RasaOS domain for software engineering').",
+    "corpora": []
   },
   "element": {
     "description": "Files mirrored into the install target per canon ELEMENT_CONTRACT.md §7. As of v1.1.0 the template ships a domain-agnostic starter set under content/ — all registered here as opt-in: covered by check-manifest, but NOT installed automatically. Forks change the policy to directory-mirror/file-replace as they adopt/extend content/.",
